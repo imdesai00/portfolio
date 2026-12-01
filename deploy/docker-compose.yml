@@ -1,0 +1,37 @@
+# Everything that runs on the server for harshdesai.in.
+#   First time:  ./init-certs.sh you@example.com
+#   Updates:     ./update.sh
+name: harshdesai
+
+services:
+  # The portfolio site (static files served by Nginx inside the container).
+  portfolio:
+    build: ..
+    image: harshdesai/portfolio:latest
+    restart: unless-stopped
+
+  # Edge proxy: the only container with public ports. Terminates HTTPS and
+  # routes each domain to its container.
+  proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - portfolio
+    # Reload every 6 hours so renewed certificates are picked up.
+    command: ["/bin/sh", "-c", "while :; do sleep 6h; nginx -s reload; done & exec nginx -g 'daemon off;'"]
+
+  # Renews certificates twice a day (Let's Encrypt only renews when < 30 days remain).
+  certbot:
+    image: certbot/certbot:v2.11.0
+    restart: unless-stopped
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"]
