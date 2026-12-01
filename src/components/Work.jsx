@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { projects, lab } from '../data/content'
+import { projects } from '../data/content'
 import Reveal from './Reveal'
+import Lab from './Lab'
+import Shot from './Shot'
 import ProjectModal from './ProjectModal'
 
 const tones = ['bg-accent text-ink', 'bg-lime text-ink', 'bg-ink text-paper']
-const ease = [0.2, 0.7, 0.2, 1]
 
 function Card({ p, i, onOpen }) {
   // 3D tilt that follows the pointer over the card.
@@ -25,6 +26,8 @@ function Card({ p, i, onOpen }) {
     mx.set(0)
     my.set(0)
   }
+
+  const cover = p.images?.[0]
 
   return (
     <Reveal delay={(i % 3) * 120} className="flex h-full flex-col">
@@ -49,9 +52,23 @@ function Card({ p, i, onOpen }) {
             <span className="absolute right-5 top-5 translate-y-1 rounded-full bg-paper px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
               View ↗
             </span>
-            <span className="absolute bottom-5 left-5 right-5 text-3xl font-semibold leading-none tracking-tighter transition-transform duration-500 group-hover:-translate-y-1 md:text-4xl">
-              {p.title}
-            </span>
+            {cover ? (
+              <>
+                <span className="absolute left-5 right-5 top-12 text-3xl font-semibold leading-none tracking-tighter md:text-4xl">
+                  {p.title}
+                </span>
+                {/* Screenshot in a browser frame, rising from the bottom of the card. */}
+                <Shot
+                  src={cover.src}
+                  alt={cover.alt}
+                  className="absolute inset-x-5 bottom-0 top-[36%] rounded-b-none shadow-[0_-12px_40px_rgb(0_0_0/0.18)] transition-transform duration-500 group-hover:-translate-y-2"
+                />
+              </>
+            ) : (
+              <span className="absolute bottom-5 left-5 right-5 text-3xl font-semibold leading-none tracking-tighter transition-transform duration-500 group-hover:-translate-y-1 md:text-4xl">
+                {p.title}
+              </span>
+            )}
           </motion.div>
         </motion.div>
 
@@ -127,23 +144,7 @@ export default function Work() {
           ))}
         </div>
 
-        <Reveal className="mt-20 border-t border-ink pt-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-mute">Automation lab</p>
-          <ul className="mt-4 grid gap-6 md:grid-cols-3">
-            {lab.map((l, i) => (
-              <motion.li
-                key={l.title}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.3, ease }}
-                className="rounded-2xl border border-line p-5 transition-colors hover:border-ink"
-              >
-                <span className="font-mono text-xs text-mute">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight">{l.title}</h3>
-                <p className="mt-1 text-mute">{l.text}</p>
-              </motion.li>
-            ))}
-          </ul>
-        </Reveal>
+        <Lab />
       </div>
 
       <AnimatePresence>
