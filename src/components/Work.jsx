@@ -75,7 +75,7 @@ function Card({ p, i, onOpen }) {
         <div className="mt-5 flex flex-1 flex-col">
           <p className="font-mono text-xs uppercase tracking-widest text-mute">
             {p.kind}
-            {p.company ? ` · ${p.company}` : ''}
+            {p.founder ? ' · Founder' : p.company ? ` · ${p.company}` : ''}
           </p>
           <p className="mt-2 text-base leading-snug">{p.summary}</p>
           {p.stack.length > 0 && (

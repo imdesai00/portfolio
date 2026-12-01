@@ -10,7 +10,7 @@ export const profile = {
   headline: ['Backend systems', 'for things that move.'],
   intro:
     'Full-stack engineer with 2.5+ years shipping production systems on ASP.NET Core, Angular and PostgreSQL: ticket booking, real-time GPS tracking, ONDC mobility APIs, monitoring and SLA automation.',
-  availability: 'Software Engineer at trackNOW · Ahmedabad, Gujarat',
+  availability: 'Software Engineer at trackNOW · Founder of Release Radar and e-Xerox',
   statement:
     'I own problems end to end: requirements, database, API, UI and deployment.',
   resumeUrl: '/resume.pdf',
@@ -23,13 +23,15 @@ export const channels = [
 ]
 
 // `live`: optional URL, shown as a link on the card and in the project modal.
+// `founder`: shows "Founder" on the card.
 // `images`: optional screenshots (in public/projects/). The first is the card cover.
 export const projects = [
   {
     slug: 'release-radar',
     title: 'Release Radar',
     kind: 'Movie & series release tracker',
-    role: 'Personal project, built solo',
+    role: 'Founder & sole engineer',
+    founder: true,
     company: '',
     period: 'Nov 2026 – Present',
     year: '2026',
@@ -56,7 +58,8 @@ export const projects = [
     slug: 'e-xerox',
     title: 'e-Xerox',
     kind: 'QR ordering for print shops',
-    role: 'Personal project, built solo',
+    role: 'Founder & sole engineer',
+    founder: true,
     company: '',
     period: 'Nov 2026 – Present',
     year: '2026',
