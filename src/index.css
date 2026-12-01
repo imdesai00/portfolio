@@ -50,7 +50,37 @@ body {
   animation-play-state: paused;
 }
 
+/* automation lab: a highlight runs through the pipeline steps in order */
+@keyframes lab-step {
+  0%,
+  18% {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  18.01%,
+  100% {
+    background: rgb(255 255 255 / 0.6);
+    border-color: rgb(18 18 18 / 0.15);
+    color: var(--color-ink);
+  }
+}
+.lab-card:hover .lab-step,
+.lab-card:focus-within .lab-step {
+  animation: lab-step calc(var(--n) * 0.7s) linear infinite;
+  animation-delay: calc(var(--i) * 0.7s);
+}
+@media (hover: none) {
+  .reveal.in .lab-step {
+    animation: lab-step calc(var(--n) * 0.7s) linear infinite;
+    animation-delay: calc(var(--i) * 0.7s);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .lab-step {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

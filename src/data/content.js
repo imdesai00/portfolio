@@ -23,6 +23,7 @@ export const channels = [
 ]
 
 // `live`: optional URL, shown as a link on the card and in the project modal.
+// `images`: optional screenshots (in public/projects/). The first is the card cover.
 export const projects = [
   {
     slug: 'release-radar',
@@ -33,8 +34,12 @@ export const projects = [
     period: 'Nov 2026 – Present',
     year: '2026',
     live: 'https://releaseradar.harshdesai.in',
+    images: [
+      { src: '/projects/release-radar-clock.webp', alt: 'Release Radar home: the Release Clock, twelve months of releases on a ring with today at the top' },
+      { src: '/projects/release-radar-calendar.webp', alt: 'Release Radar calendar: every cinema and streaming release on its day' },
+    ],
     summary:
-      'Tracks movie and series releases in India and the US, in cinemas and on streaming, and draws them as a 12-month Release Clock.',
+      'Tracks cinema and streaming releases day by day and draws them as a 12-month Release Clock.',
     overview:
       'What is releasing this week, this month and next month, and where can I watch it? A full-stack product that pulls release data from Wikidata and Wikipedia, keeps it current with scheduled jobs and shows it as interactive radial maps.',
     highlights: [
@@ -56,6 +61,11 @@ export const projects = [
     period: 'Nov 2026 – Present',
     year: '2026',
     live: 'https://e-xerox.harshdesai.in',
+    images: [
+      { src: '/projects/e-xerox-home.webp', alt: 'e-Xerox home page: scan the QR, upload, pay and skip the queue' },
+      { src: '/projects/e-xerox-storefront.webp', alt: 'A shop storefront: upload step, price list and file privacy note' },
+      { src: '/projects/e-xerox-dashboard.webp', alt: 'Shop owner dashboard: live queue, today’s orders, revenue and low-stock alert' },
+    ],
     summary:
       'Multi-vendor platform for xerox shops: scan the counter QR, upload, see a live price, pay by UPI and collect with a token and pickup code.',
     overview:
@@ -245,12 +255,32 @@ export const projects = [
 
 export const lab = [
   {
-    title: 'Jenkins CI/CD pipeline',
-    text: 'Merge to main triggers build and tests. On success it publishes and emails a report.',
+    title: 'API contract check in CI',
+    source: 'Release Radar',
+    text: 'Every push runs lint, format and type checks, then the tests against a real PostgreSQL 16. The front end regenerates its types from the API’s OpenAPI schema and the build fails if they drift.',
+    flow: ['Push', 'Lint + types', 'Tests on Postgres', 'API contract', 'Build'],
+    tools: ['GitHub Actions', 'PostgreSQL', 'pytest', 'mypy', 'OpenAPI'],
   },
   {
-    title: 'Smart contracts',
-    text: 'Solidity contracts on Ethereum testnets with Hardhat and Truffle, wired to React dApps with ethers.js and Web3.js.',
+    title: 'Movie data extraction pipeline',
+    source: 'Release Radar',
+    text: 'Builds a dataset of every movie and series since 1990 from TMDB’s daily ID exports, Wikidata and Wikipedia. Picks up where it stopped after any interruption, and writes down every dropped title with the reason.',
+    flow: ['TMDB ID export', 'Match Wikidata', 'Wikidata details', 'Wikipedia enrich'],
+    tools: ['Python', 'SPARQL', 'Wikidata', 'Wikipedia'],
+  },
+  {
+    title: 'One-command deploys',
+    source: 'This site',
+    text: 'Builds a new image tagged with the commit before touching the live site, swaps the container, checks it answers and keeps every version for a one-command rollback. Certbot renews HTTPS on its own.',
+    flow: ['git pull', 'Build image', 'Swap container', 'Health check', 'Live'],
+    tools: ['Docker', 'Nginx', 'Certbot', 'Bash'],
+  },
+  {
+    title: 'Jenkins CI/CD pipeline',
+    source: 'Personal',
+    text: 'Merging to main triggers a build and the test suite. On success it publishes and emails a report.',
+    flow: ['Merge to main', 'Build', 'Test', 'Publish', 'Email report'],
+    tools: ['Jenkins', 'CI/CD'],
   },
 ]
 

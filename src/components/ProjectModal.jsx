@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { lockScroll, unlockScroll } from '../lib/smooth'
+import Shot from './Shot'
 
 const ease = [0.2, 0.7, 0.2, 1]
 
@@ -134,6 +135,22 @@ export default function ProjectModal({ project, tone, index, total, originSlug, 
                   <span className="h-2 w-2 rounded-full bg-lime" aria-hidden="true" />
                   Visit {project.live.replace('https://', '')} ↗
                 </motion.a>
+              )}
+
+              {project.images?.length > 0 && (
+                <motion.div variants={item} className="mt-12">
+                  <h3 className="font-mono text-xs uppercase tracking-widest text-mute">Screens</h3>
+                  <ul className="mt-4 grid gap-4 md:grid-cols-2">
+                    {project.images.map((img, i) => (
+                      <li key={img.src} className={i === 0 ? 'md:col-span-2' : ''}>
+                        <a href={img.src} target="_blank" rel="noopener noreferrer" className="block transition-transform duration-300 hover:-translate-y-1">
+                          <Shot src={img.src} alt={img.alt} eager={i === 0} className="aspect-[16/10.6] shadow-sm" />
+                        </a>
+                        <p className="mt-2 text-sm text-mute">{img.alt}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
               )}
 
               <motion.h3 variants={item} className="mt-12 font-mono text-xs uppercase tracking-widest text-mute">
