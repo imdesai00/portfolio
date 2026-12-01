@@ -27,7 +27,56 @@ export const channels = [
   { label: 'X.com', href: 'https://x.com/imdesai00' },
 ]
 
+// Personal products first: they are the only work with a live link and
+// public proof. Facts come from each repo's README and docs.
+// `live` is the deployed subdomain; both source repos are private, so no source link.
 export const projects = [
+  {
+    slug: 'release-radar',
+    title: 'Release Radar',
+    kind: 'Movie & series release tracker',
+    role: 'Personal project, built solo',
+    company: '',
+    period: 'Nov 2026 – Present',
+    year: '2026',
+    live: 'https://releaseradar.harshdesai.in',
+    summary:
+      'Tracks movie and series releases in India and the US, in cinemas and on streaming, and draws them as a 12-month Release Clock.',
+    overview:
+      'What is releasing this week, this month and next month, and where can I watch it? A full-stack product that pulls release data from Wikidata and Wikipedia, keeps it current with scheduled jobs and shows it as interactive radial maps.',
+    highlights: [
+      'Ingestion pipeline that merges Wikidata, Wikipedia and TMDB into one PostgreSQL catalogue without duplicates: titles match on TMDB id or Wikidata QID, and one source owns each field.',
+      'Scheduled worker with Postgres advisory locks so no job runs twice, a logged result for every run and one retry on failure. An update engine re-fetches only titles whose source changed.',
+      'Read-only public API in FastAPI: releases, typo-tolerant trigram search, title pages and map layouts. Every endpoint answers in under 20 ms locally on the real snapshot.',
+      'Release Clock on canvas: twelve months on a ring with today at the top, releases linked by shared cast, director or studio. The layout is computed and tested on the server; the browser only draws.',
+      'Google sign-in (PKCE, httpOnly cookie sessions, Origin checks), follows, and email alerts for release days, date changes and new streaming availability, with one-click unsubscribe (RFC 8058).',
+      'Subscribable calendar feeds (.ics) and a timeline showing how many times a release date moved.',
+    ],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'TypeScript', 'APScheduler', 'Wikidata SPARQL'],
+  },
+  {
+    slug: 'e-xerox',
+    title: 'e-Xerox',
+    kind: 'QR ordering for print shops',
+    role: 'Personal project, built solo',
+    company: '',
+    period: 'Nov 2026 – Present',
+    year: '2026',
+    live: 'https://e-xerox.harshdesai.in',
+    summary:
+      'Multi-vendor platform for xerox shops: scan the counter QR, upload, see a live price, pay by UPI and collect with a token and pickup code.',
+    overview:
+      'Print it. Skip the queue. One domain, one page per shop. A customer scans the QR on the counter, uploads a PDF or image, picks paper, colour, sides and copies with a live preview and price, pays and gets a token. The shop sees the paid order instantly and hands it over against a pickup code.',
+    highlights: [
+      'Multi-tenant by design: every shop query is filtered by a vendor id taken only from the session, and a foreign order id returns 404 so ids cannot be probed. Isolation has its own tests.',
+      'Business rules (pricing, daily token numbers, stock, order state changes) live in PL/pgSQL functions, so they run atomically and the same way for every caller.',
+      'Real-time shop dashboard: Postgres LISTEN/NOTIFY fanned out over Server-Sent Events with a polling fallback, no Redis.',
+      'Uploaded files are validated, encrypted at rest, streamed only to that shop’s logged-in staff, audited on every access and deleted automatically after pickup.',
+      'Razorpay payments with signature-verified callbacks, idempotent confirmation and refunds, plus pay-at-counter per shop.',
+      'Shop portal (live queue, inventory, prices, CSV reports, printable QR standee, staff roles) and a master admin across all shops. Ships as one Docker image with Caddy for HTTPS.',
+    ],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'PL/pgSQL', 'React', 'TypeScript', 'Docker', 'Razorpay'],
+  },
   {
     slug: 'fleet',
     title: 'Fleet & telematics platform',
@@ -215,10 +264,10 @@ export const lab = [
 ]
 
 export const skills = [
-  { group: 'Languages', items: 'C#, JavaScript, TypeScript, SQL, Solidity, Python (basic)' },
+  { group: 'Languages', items: 'C#, Python, JavaScript, TypeScript, SQL, PL/pgSQL, Solidity' },
   {
     group: 'Frameworks',
-    items: 'ASP.NET Core, ASP.NET MVC, Web API, Angular, AngularJS, React, Entity Framework, LINQ, ADO.NET',
+    items: 'ASP.NET Core, ASP.NET MVC, Web API, FastAPI, Angular, React, Next.js, Entity Framework, LINQ',
   },
   { group: 'Databases', items: 'PostgreSQL, Microsoft SQL Server, MongoDB' },
   { group: 'APIs & integration', items: 'REST, ONDC, WhatsApp API, JWT, Kafka, WCF (basic)' },
@@ -231,7 +280,7 @@ export const skills = [
 ]
 
 export const stack = [
-  'C#', 'ASP.NET Core', 'Web API', 'Angular', 'React', 'TypeScript',
+  'C#', 'ASP.NET Core', 'Web API', 'Python', 'FastAPI', 'Angular', 'React', 'Next.js', 'TypeScript',
   'PostgreSQL', 'SQL Server', 'MongoDB', 'Kafka', 'ONDC', 'WhatsApp API',
   'Docker', 'Jenkins', 'Grafana', 'n8n', 'Solidity',
 ]

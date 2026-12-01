@@ -123,6 +123,19 @@ export default function ProjectModal({ project, tone, index, total, originSlug, 
                 {project.overview}
               </motion.p>
 
+              {project.live && (
+                <motion.a
+                  variants={item}
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 font-medium text-paper transition-colors hover:bg-accent hover:text-ink"
+                >
+                  <span className="h-2 w-2 rounded-full bg-lime" aria-hidden="true" />
+                  Visit {project.live.replace('https://', '')} ↗
+                </motion.a>
+              )}
+
               <motion.h3 variants={item} className="mt-12 font-mono text-xs uppercase tracking-widest text-mute">
                 What I did
               </motion.h3>
