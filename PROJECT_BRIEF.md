@@ -53,6 +53,14 @@ Résumé lives at `public/resume.pdf` (source: `resume/resume.html`). It superse
 - SigNoz and Prometheus alongside Grafana (EMS card), Jenkins pipeline, Planvers.
 - Résumé names EMS "Environmental Monitoring System"; the brief describes it as telemetry and traces for SLA review. The site avoids expanding the acronym until the owner confirms.
 
+## Domain and live projects (Dec 2026)
+- Owner bought **harshdesai.in** (Hostinger). Portfolio is meant for the apex domain (canonical/OG tags in `index.html`).
+- Two personal products are on the site with live links, first in the Work grid:
+  - **Release Radar**, repo `imdesai00/movieshack` (private): https://releaseradar.harshdesai.in
+  - **e-Xerox**, repo `imdesai00/e-qr` (private; its README brands it "e-QR"): https://e-xerox.harshdesai.in
+- Card text comes only from each repo's README and docs. Both repos are private, so there is no source link.
+- Subdomains still have to be pointed at the deployed apps; until then the live links fail.
+
 ## Still open (ask owner)
 1. Start/end dates for Amnex and TrackNow.
 2. Whether TrackNow owns AVLS, notification, EMS, waste management, chatbot (assumed yes).

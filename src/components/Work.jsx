@@ -27,7 +27,7 @@ function Card({ p, i, onOpen }) {
   }
 
   return (
-    <Reveal delay={(i % 3) * 120}>
+    <Reveal delay={(i % 3) * 120} className="flex h-full flex-col">
       <button
         type="button"
         onClick={() => onOpen(i)}
@@ -78,6 +78,18 @@ function Card({ p, i, onOpen }) {
           </span>
         </div>
       </button>
+      {p.live && (
+        <a
+          href={p.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor="Visit"
+          className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-ink"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden="true" />
+          {p.live.replace('https://', '')} ↗
+        </a>
+      )}
     </Reveal>
   )
 }
