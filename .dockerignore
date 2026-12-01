@@ -1,5 +1,5 @@
 node_modules
 dist
 .git
-resume
-deploy/certbot
+deploy
+!deploy/portfolio.nginx.conf

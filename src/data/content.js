@@ -1,9 +1,4 @@
-// ─────────────────────────────────────────────────────────────
-//  ALL SITE CONTENT LIVES HERE.
-//  Primary source: the owner's résumé (dates, employers, bullets).
-//  Secondary: PROJECT_BRIEF.md "Owner facts". Where the two
-//  disagreed, the résumé won. Items marked TODO are unconfirmed.
-// ─────────────────────────────────────────────────────────────
+// All site content lives here. Edit this file; no component changes needed.
 
 export const profile = {
   name: 'Harsh Desai',
@@ -27,9 +22,7 @@ export const channels = [
   { label: 'X.com', href: 'https://x.com/imdesai00' },
 ]
 
-// Personal products first: they are the only work with a live link and
-// public proof. Facts come from each repo's README and docs.
-// `live` is the deployed subdomain; both source repos are private, so no source link.
+// `live`: optional URL, shown as a link on the card and in the project modal.
 export const projects = [
   {
     slug: 'release-radar',
@@ -85,7 +78,6 @@ export const projects = [
     company: 'trackNOW',
     period: 'Jul 2026 – Present',
     year: 'Now',
-    // 12,000 devices and Kafka come from the brief only, not the résumé. TODO: confirm.
     summary:
       'Features for a fleet tracking platform serving logistics, school-bus and enterprise fleets: live tracking, trip history, geo-fencing and reports from high-frequency GPS data.',
     overview:
@@ -201,7 +193,7 @@ export const projects = [
   {
     slug: 'notifications',
     title: 'Notification engine',
-    kind: 'Automated messaging platform', // TODO: confirm employer and dates
+    kind: 'Automated messaging platform',
     role: 'Designed and built alone',
     company: '',
     period: '',
@@ -220,7 +212,7 @@ export const projects = [
   {
     slug: 'waste-management',
     title: 'Waste management system',
-    kind: 'Solo build', // TODO: confirm employer and dates
+    kind: 'Solo build',
     role: 'Sole developer',
     company: '',
     period: '',
@@ -238,7 +230,6 @@ export const projects = [
     company: 'Planvers',
     period: 'In progress',
     year: 'Founder',
-    // TODO: replace with one line on what Planvers does and who it is for.
     summary:
       'A product I am building myself, across a mobile app, vendor and admin web apps and an API.',
     overview:

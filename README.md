@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal software-engineer portfolio. React + Vite + Tailwind CSS v4.
+Personal software-engineer portfolio, live at **https://harshdesai.in**. React + Vite + Tailwind CSS v4.
 
 ```bash
 npm install
@@ -10,10 +10,13 @@ npm run build    # production build in dist/
 
 ## Editing content
 
-Everything lives in `src/data/content.js`. Entries marked `TODO` are placeholders.
-Replace them with your real details; no component changes needed.
+Everything the site shows lives in `src/data/content.js`. No component changes needed.
 
 ## Résumé
 
-`public/resume.pdf` is served at `/resume.pdf`. Its source is `resume/resume.html`;
-regenerate the PDF by printing that file to A4 PDF (for example with Playwright's `page.pdf`).
+`public/resume.pdf` is served at `/resume.pdf`. Replace the file to update it.
+
+## Deployment
+
+Docker container behind Nginx with Let's Encrypt HTTPS. Setup, publishing changes and rollback:
+[`deploy/README.md`](deploy/README.md).
