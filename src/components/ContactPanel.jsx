@@ -62,7 +62,7 @@ export default function ContactPanel({ open, onClose }) {
     >
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-ink/40 transition-opacity duration-500 ${open ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 bg-coal/50 transition-opacity duration-500 ${open ? 'opacity-100' : 'opacity-0'}`}
       />
       <aside
         data-lenis-prevent
@@ -83,7 +83,7 @@ export default function ContactPanel({ open, onClose }) {
 
         <button
           onClick={copy}
-          className="mt-8 flex w-full items-center justify-between rounded-2xl bg-ink px-6 py-5 text-left text-paper hover:bg-accent hover:text-ink"
+          className="mt-8 flex w-full items-center justify-between rounded-2xl bg-ink px-6 py-5 text-left text-paper hover:bg-accent hover:text-coal"
         >
           <span className="text-lg font-medium md:text-2xl">{profile.email}</span>
           <span className="font-mono text-xs uppercase">{copied ? 'Copied ✓' : 'Copy'}</span>
@@ -97,14 +97,14 @@ export default function ContactPanel({ open, onClose }) {
         <ul className="mt-6 flex flex-wrap gap-3">
           {channels.map((c) => (
             <li key={c.label}>
-              <a href={c.href} target="_blank" rel="noreferrer" className="rounded-full border border-ink px-4 py-1.5 text-sm hover:bg-lime">
+              <a href={c.href} target="_blank" rel="noreferrer" className="rounded-full border border-ink px-4 py-1.5 text-sm hover:bg-lime hover:text-coal">
                 {c.label} ↗
               </a>
             </li>
           ))}
           {profile.resumeUrl && (
             <li>
-              <a href={profile.resumeUrl} download className="rounded-full border border-ink px-4 py-1.5 text-sm hover:bg-lime">
+              <a href={profile.resumeUrl} download className="rounded-full border border-ink px-4 py-1.5 text-sm hover:bg-lime hover:text-coal">
                 Résumé ↓
               </a>
             </li>

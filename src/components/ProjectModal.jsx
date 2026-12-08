@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { lockScroll, unlockScroll } from '../lib/smooth'
 import Shot from './Shot'
+import ProjectArt from './ProjectArt'
 
 const ease = [0.2, 0.7, 0.2, 1]
 
@@ -71,7 +72,7 @@ export default function ProjectModal({ project, tone, index, total, originSlug, 
   return (
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label={`${project.title} details`}>
       <motion.div
-        className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-coal/60 backdrop-blur-sm"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -96,15 +97,21 @@ export default function ProjectModal({ project, tone, index, total, originSlug, 
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55, ease }}
             style={{ borderRadius: 24 }}
-            className={`relative m-3 flex min-h-[38vh] flex-col justify-between p-6 md:m-4 md:min-h-[44vh] md:p-10 ${tone}`}
+            className={`relative m-3 flex min-h-[38vh] flex-col justify-between overflow-hidden p-6 md:m-4 md:min-h-[44vh] md:p-10 ${tone}`}
           >
-            <div className="flex items-start gap-4 font-mono text-xs uppercase tracking-widest opacity-70">
+            {!project.images?.length && (
+              <ProjectArt
+                slug={project.slug}
+                className="pointer-events-none absolute inset-y-0 right-0 h-full w-full opacity-25 md:w-1/2 md:opacity-100"
+              />
+            )}
+            <div className="relative flex items-start gap-4 font-mono text-xs uppercase tracking-widest opacity-70">
               <span>{project.year}</span>
               <span>
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
             </div>
-            <h2 className="max-w-4xl text-[clamp(2.6rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-tighter">
+            <h2 className={`relative max-w-4xl ${project.images?.length ? '' : 'md:max-w-[52%]'} text-[clamp(2.6rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-tighter`}>
               {project.title}
             </h2>
           </motion.div>
@@ -130,7 +137,7 @@ export default function ProjectModal({ project, tone, index, total, originSlug, 
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 font-medium text-paper transition-colors hover:bg-accent hover:text-ink"
+                  className="mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 font-medium text-paper transition-colors hover:bg-accent hover:text-coal"
                 >
                   <span className="h-2 w-2 rounded-full bg-lime" aria-hidden="true" />
                   Visit {project.live.replace('https://', '')} ↗
@@ -208,7 +215,7 @@ export default function ProjectModal({ project, tone, index, total, originSlug, 
           ref={closeBtn}
           type="button"
           onClick={onClose}
-          className="absolute right-6 top-6 z-10 rounded-full bg-paper px-4 py-1.5 text-sm font-medium text-ink shadow-sm hover:bg-lime md:right-8 md:top-8"
+          className="absolute right-6 top-6 z-10 rounded-full bg-paper px-4 py-1.5 text-sm font-medium text-ink shadow-sm hover:bg-lime hover:text-coal md:right-8 md:top-8"
         >
           Close ✕
         </button>

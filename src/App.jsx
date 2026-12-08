@@ -7,17 +7,13 @@ import About from './components/About'
 import Experience from './components/Experience'
 import Footer from './components/Footer'
 import ContactPanel from './components/ContactPanel'
-import Preloader from './components/Preloader'
-import Cursor from './components/Cursor'
 import ScrollProgress from './components/ScrollProgress'
 import { startSmoothScroll, lockScroll, unlockScroll } from './lib/smooth'
 
 export default function App() {
   const [contactOpen, setContactOpen] = useState(false)
-  const [ready, setReady] = useState(false)
   const open = useCallback(() => setContactOpen(true), [])
   const close = useCallback(() => setContactOpen(false), [])
-  const onReady = useCallback(() => setReady(true), [])
 
   useEffect(() => startSmoothScroll(), [])
   useEffect(() => {
@@ -26,17 +22,15 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Preloader onDone={onReady} />
-      <Cursor />
       <ScrollProgress />
       <Header onContact={open} />
       <main>
-        <Hero ready={ready} />
+        <Hero ready />
         <Work />
         <About />
-        <Experience onContact={open} />
+        <Experience />
       </main>
-      <Footer />
+      <Footer onContact={open} />
       <ContactPanel open={contactOpen} onClose={close} />
     </MotionConfig>
   )

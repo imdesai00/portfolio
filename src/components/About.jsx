@@ -4,7 +4,7 @@ import Reveal from './Reveal'
 export default function About() {
   const loop = [...stack, ...stack]
   return (
-    <section id="about" className="py-24 md:py-36">
+    <section id="about" className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <Reveal>
           <h2 className="max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tight md:text-7xl">
@@ -34,8 +34,8 @@ export default function About() {
         </div>
       </div>
 
-      <Reveal className="mx-auto mt-28 max-w-7xl px-5 text-center md:px-10">
-        <p className="mx-auto max-w-3xl font-serif text-3xl italic leading-tight md:text-6xl">“{profile.statement}”</p>
+      <Reveal className="mx-auto mt-20 max-w-7xl px-5 text-center md:mt-24 md:px-10">
+        <p className="mx-auto max-w-3xl font-serif text-3xl italic leading-tight md:text-5xl">“{profile.statement}”</p>
       </Reveal>
     </section>
   )
