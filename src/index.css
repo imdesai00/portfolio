@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-paper: #f2efe8;
   --color-ink: #121212;
@@ -7,9 +9,21 @@
   --color-line: #d9d5ca;
   --color-accent: #ff5a1f;
   --color-lime: #d4ff3a;
+  /* Always dark: text that sits on accent or lime, and overlays. Never flips with the theme. */
+  --color-coal: #121212;
+  --color-chalk: #f2efe8;
   --font-sans: "Inter Tight", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Dark theme: the same palette, inverted. Accent and lime stay as they are. */
+:root[data-theme="dark"] {
+  --color-paper: #11110f;
+  --color-ink: #efece4;
+  --color-mute: #9b978d;
+  --color-line: #2d2c28;
+  color-scheme: dark;
 }
 
 body {
@@ -17,11 +31,12 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 ::selection {
   background: var(--color-lime);
-  color: var(--color-ink);
+  color: var(--color-coal);
 }
 
 /* scroll reveal */
@@ -50,37 +65,112 @@ body {
   animation-play-state: paused;
 }
 
-/* automation lab: a highlight runs through the pipeline steps in order */
-@keyframes lab-step {
-  0%,
-  18% {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-paper);
+/* ---- Generated art and diagrams ---------------------------------------- */
+
+/* A short dash that travels along a path (pathLength="100"): reads as a packet. */
+@keyframes travel {
+  from {
+    stroke-dashoffset: 100;
   }
-  18.01%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.packet {
+  stroke-dasharray: 2.5 97.5;
+  stroke-linecap: round;
+  animation: travel var(--t, 3s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* A line that draws itself, holds, then resets. */
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  60%,
+  85% {
+    stroke-dashoffset: 0;
+  }
   100% {
-    background: rgb(255 255 255 / 0.6);
-    border-color: rgb(18 18 18 / 0.15);
-    color: var(--color-ink);
+    stroke-dashoffset: -100;
   }
 }
-.lab-card:hover .lab-step,
-.lab-card:focus-within .lab-step {
-  animation: lab-step calc(var(--n) * 0.7s) linear infinite;
-  animation-delay: calc(var(--i) * 0.7s);
+.draw {
+  stroke-dasharray: 100;
+  animation: draw var(--t, 5s) ease-in-out infinite;
 }
-@media (hover: none) {
-  .reveal.in .lab-step {
-    animation: lab-step calc(var(--n) * 0.7s) linear infinite;
-    animation-delay: calc(var(--i) * 0.7s);
+
+/* Things that appear in sequence: seats filling, chat bubbles, bars. */
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
   }
+  8%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+.pop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop var(--t, 6s) ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes grow {
+  0% {
+    transform: scaleY(0.08);
+  }
+  50%,
+  80% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.08);
+  }
+}
+.grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow var(--t, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 2.2s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.blink {
+  animation: blink 1.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lab-step {
-    animation: none !important;
-  }
   html {
     scroll-behavior: auto;
   }
@@ -89,7 +179,22 @@ body {
     transform: none;
     transition: none;
   }
-  .marquee-track {
-    animation: none;
+  .marquee-track,
+  .grow,
+  .ping,
+  .blink,
+  .draw {
+    animation: none !important;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+  }
+  .pop {
+    animation: none !important;
+    opacity: 1;
+  }
+  .packet {
+    animation: none !important;
+    opacity: 0;
   }
 }

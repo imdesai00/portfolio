@@ -10,6 +10,15 @@
     <meta property="og:url" content="https://harshdesai.in/" />
     <meta property="og:title" content="Harsh Desai · Software Engineer" />
     <meta property="og:description" content="Software engineer in Ahmedabad building backend systems for transport and mobility. Founder of Release Radar and e-Xerox." />
+    <meta name="theme-color" content="#f2efe8" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      try {
+        var t = localStorage.getItem('theme')
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

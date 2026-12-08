@@ -1,9 +1,16 @@
-import { experience, education, profile } from '../data/content'
+import { useRef } from 'react'
+import { motion, useScroll, useSpring } from 'motion/react'
+import { experience, education } from '../data/content'
 import Reveal from './Reveal'
 
-export default function Experience({ onContact }) {
+export default function Experience() {
+  // The timeline rail fills as you scroll through it.
+  const rail = useRef(null)
+  const { scrollYProgress } = useScroll({ target: rail, offset: ['start 75%', 'end 60%'] })
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 })
+
   return (
-    <section id="experience" className="px-5 py-24 md:px-10 md:py-32">
+    <section id="experience" className="px-5 pb-20 pt-20 md:px-10 md:pb-24 md:pt-28">
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">
@@ -11,10 +18,24 @@ export default function Experience({ onContact }) {
           </h2>
         </Reveal>
 
-        <ol className="mt-14 border-t border-ink">
+        <ol ref={rail} className="relative mt-14 border-t border-ink pl-9 md:pl-14">
+          <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-0 w-px bg-line md:left-[11px]" />
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleY: fill }}
+            className="absolute bottom-0 left-[7px] top-0 w-px origin-top bg-accent md:left-[11px]"
+          />
           {experience.map((e, i) => (
-            <Reveal as="li" key={e.role + e.period} delay={i * 80} className="grid gap-2 border-b border-line py-8 md:grid-cols-12 md:gap-6">
-              <p className="font-mono text-xs uppercase tracking-widest text-mute md:col-span-3">{e.period}</p>
+            <Reveal as="li" key={e.role + e.period} delay={i * 80} className="relative grid gap-2 border-b border-line py-8 md:grid-cols-12 md:gap-6">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-9 top-9 grid h-[15px] w-[15px] place-items-center rounded-full border-2 md:-left-14 md:h-[23px] md:w-[23px] ${
+                  i === 0 ? 'border-accent bg-accent' : 'border-ink bg-paper'
+                }`}
+              >
+                {i === 0 && <span className="blink h-1.5 w-1.5 rounded-full bg-coal" />}
+              </span>
+              <p className="font-mono text-xs uppercase tracking-widest text-mute md:col-span-3 md:pt-1">{e.period}</p>
               <div className="md:col-span-4">
                 <h3 className="text-xl font-semibold tracking-tight">{e.role}</h3>
                 {e.url ? (
@@ -46,16 +67,6 @@ export default function Experience({ onContact }) {
         </ul>
       </div>
 
-      <Reveal className="mx-auto mt-32 max-w-7xl text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-mute">Next chapter</p>
-        <button
-          onClick={onContact}
-          className="mt-4 text-[clamp(3rem,11vw,10rem)] font-semibold leading-none tracking-tighter hover:text-accent"
-        >
-          Let’s talk<span className="font-serif font-normal italic">.</span>
-        </button>
-        <p className="mt-4 text-mute">{profile.availability}</p>
-      </Reveal>
     </section>
   )
 }
