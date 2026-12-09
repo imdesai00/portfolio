@@ -19,25 +19,6 @@ function Grid({ o = 0.1 }) {
   )
 }
 
-function Fleet() {
-  const route = 'M40 250 C 100 250, 90 175, 150 175 S 220 125, 265 125 S 330 70, 360 55'
-  return (
-    <>
-      <Grid />
-      <circle cx="300" cy="105" r="58" strokeWidth="1.5" strokeDasharray="5 6" opacity="0.45" />
-      <T x="300" y="40" anchor="middle" size={10}>GEOFENCE</T>
-      <path d={route} strokeWidth="3" opacity="0.25" />
-      <path d={route} pathLength="100" strokeWidth="3" className="draw" style={{ '--t': '6s' }} />
-      <path d={route} pathLength="100" strokeWidth="12" className="packet" style={{ '--t': '6s' }} />
-      <circle cx="40" cy="250" r="6" fill="currentColor" />
-      <circle cx="360" cy="55" r="6" />
-      <circle cx="360" cy="55" r="6" className="ping" />
-      <T x="40" y="32">VEH-204 · 42 km/h</T>
-      <T x="40" y="50" o={0.5}>trip 18.4 km · 3 stops</T>
-    </>
-  )
-}
-
 function Seats() {
   const cols = [92, 132, 232, 272]
   const order = [3, 9, 14, 0, 20, 6, 17, 11, 1, 22, 8, 15, 4, 19, 12, 2, 23, 7]
@@ -248,8 +229,8 @@ function Bins() {
           </g>
         )
       })}
-      <T x="46" y="54" size={10}>FILL LEVEL · ward 7</T>
-      <T x="46" y="280" size={10} o={0.55}>bin 1 full → pickup scheduled</T>
+      <T x="46" y="54" size={10}>WASTE MANAGEMENT</T>
+      <T x="46" y="280" size={10} o={0.55}>fully automated</T>
     </>
   )
 }
@@ -288,7 +269,6 @@ function Plan() {
 }
 
 const art = {
-  fleet: Fleet,
   oprs: Seats,
   ondc: Protocol,
   obu: Telemetry,
