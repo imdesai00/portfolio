@@ -84,26 +84,6 @@ export const projects = [
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'PL/pgSQL', 'React', 'TypeScript', 'Docker', 'Razorpay'],
   },
   {
-    slug: 'fleet',
-    title: 'Fleet & telematics platform',
-    kind: 'GPS fleet tracking SaaS',
-    role: 'Software Engineer',
-    company: 'trackNOW',
-    period: 'Jul 2026 – Present',
-    year: 'Now',
-    summary:
-      'Features for a fleet tracking platform serving logistics, school-bus and enterprise fleets: live tracking, trip history, geo-fencing and reports from high-frequency GPS data.',
-    overview:
-      'A GPS-based fleet tracking SaaS platform used by logistics, school-bus and enterprise fleets. I build features across the backend and the UI, and I own modules from the first requirement to production.',
-    highlights: [
-      'Built backend and UI for live vehicle tracking, trip history, geo-fencing and fleet reports.',
-      'Process high-frequency GPS device data.',
-      'Own modules from scratch: requirement analysis, database design, API and UI development, then deployment to production.',
-      'Device data flows through Kafka queues, at a scale of 12,000 devices.',
-    ],
-    stack: ['ASP.NET Core', 'Angular', 'PostgreSQL', 'Kafka'],
-  },
-  {
     slug: 'oprs',
     title: 'OPRS',
     kind: 'Online Passenger Reservation System',
@@ -210,14 +190,14 @@ export const projects = [
     role: 'Designed and built alone',
     company: '',
     period: '',
-    year: 'Solo',
+    year: '2024–26',
     summary:
-      'Designed and built alone. Fully automated, dynamic and template-based, with a scheduler.',
+      'A reusable engine that sends messages on its own: content comes from dynamic templates and a built-in scheduler decides when each one goes out.',
     overview:
-      'A notification module I designed and built on my own.',
+      'A notification module I designed and built on my own. Other parts of a system hand it an event; it fills the right template with live data and delivers it, now or at a scheduled time, without anyone touching it.',
     highlights: [
-      'Fully automated delivery.',
-      'Dynamic, template-based content.',
+      'Fully automated delivery: no manual step between an event and the message.',
+      'Dynamic, template-based content, so new messages need a template, not new code.',
       'Built-in scheduler for timed sends.',
     ],
     stack: ['Templates', 'Scheduler'],
@@ -225,14 +205,19 @@ export const projects = [
   {
     slug: 'waste-management',
     title: 'Waste management system',
-    kind: 'Solo build',
+    kind: 'Waste management platform',
     role: 'Sole developer',
-    company: '',
-    period: '',
-    year: 'Solo',
-    summary: 'Built end to end as the only developer. Fully automated.',
-    overview: 'A waste management system built end to end as the only developer.',
-    highlights: ['Sole developer from start to finish.', 'Fully automated operation.'],
+    company: 'trackNOW',
+    period: 'Jul 2026 – Present',
+    year: '2026',
+    summary:
+      'A fully automated waste management system built at trackNOW, end to end, with me as the only developer.',
+    overview:
+      'A waste management system I built at trackNOW as the only developer on it, from the first requirement to production. Once live, it runs without manual steps.',
+    highlights: [
+      'Sole developer from start to finish.',
+      'Fully automated operation.',
+    ],
     stack: [],
   },
   {
@@ -241,10 +226,10 @@ export const projects = [
     kind: 'My own startup',
     role: 'Founder',
     company: 'Planvers',
-    period: 'In progress',
-    year: 'Founder',
+    period: '2026 – In progress',
+    year: '2026',
     summary:
-      'A product I am building myself, across a mobile app, vendor and admin web apps and an API.',
+      'My own startup, in progress: a customer mobile app, separate vendor and admin web apps, and one API behind all three.',
     overview:
       'My own startup, built alongside my job. It is split into separate codebases for the mobile app, the vendor app, the admin app and the API.',
     highlights: [

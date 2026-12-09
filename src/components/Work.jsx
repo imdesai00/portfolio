@@ -34,7 +34,8 @@ function Feature({ p, i, n, onOpen }) {
             <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest">
               <span className="opacity-60">{pad(n + 1)}</span>
               <span className="h-px w-8 bg-current opacity-40" />
-              <span>Founder · {p.year}</span>
+              <span>Founder</span>
+              <span className="ml-auto">{p.year}</span>
             </p>
             <h3 className="mt-6 text-[clamp(2.75rem,6vw,5.5rem)] font-semibold leading-[0.9] tracking-tighter">{p.title}</h3>
             <p className="mt-3 font-mono text-xs uppercase tracking-widest opacity-70">{p.kind}</p>
@@ -63,7 +64,7 @@ function Feature({ p, i, n, onOpen }) {
               )}
               <button
                 type="button"
-                onClick={() => onOpen(i)}
+                onClick={(e) => onOpen(i, e)}
                 className="group inline-flex items-center gap-2 rounded-full border border-current/40 px-5 py-2.5 text-sm font-medium transition-colors hover:border-current"
               >
                 Read the story
@@ -77,7 +78,7 @@ function Feature({ p, i, n, onOpen }) {
               style={{ y: yMain }}
               className={`absolute top-6 w-[92%] sm:w-[88%] lg:top-16 lg:w-[112%] ${flip ? 'right-6 lg:right-auto lg:-left-[8%]' : 'left-6 lg:left-4'}`}
             >
-              <button type="button" onClick={() => onOpen(i)} aria-label={`Open ${p.title}`} className="block w-full">
+              <button type="button" onClick={(e) => onOpen(i, e)} aria-label={`Open ${p.title}`} className="block w-full">
                 <Shot src={main.src} alt={main.alt} className="aspect-[16/10] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)]" />
               </button>
             </motion.div>
@@ -126,33 +127,35 @@ function Index({ items, onOpen }) {
           <Reveal as="li" key={p.slug} delay={k * 40}>
             <button
               type="button"
-              onClick={() => onOpen(i)}
+              onClick={(e) => onOpen(i, e)}
               onMouseEnter={() => setHover(i)}
               onFocus={() => setHover(null)}
               aria-label={`Open details for ${p.title}`}
-              className="group relative isolate grid w-full grid-cols-12 items-center gap-3 overflow-hidden border-b border-line py-4 text-left md:gap-6 md:py-6"
+              className="group relative isolate grid w-full grid-cols-12 items-start gap-3 overflow-hidden border-b border-line py-5 text-left outline-none md:gap-6 md:py-7"
             >
               <span className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100" />
               {/* Phones have no hover, so they get a thumbnail instead of the floating preview. */}
-              <span className={`col-span-3 grid aspect-[4/3] place-items-center overflow-hidden rounded-xl sm:col-span-2 md:hidden ${toneOf(p, i)}`}>
+              <span className={`col-span-3 grid aspect-[4/3] place-items-center overflow-hidden rounded-xl md:hidden ${toneOf(p, i)}`}>
                 <ProjectArt slug={p.slug} className="h-full w-full" />
               </span>
-              <span className="hidden font-mono text-xs text-mute transition-colors group-hover:text-paper/60 md:col-span-1 md:block md:pl-3">
+              <span className="hidden pt-2 font-mono text-xs text-mute transition-colors group-hover:text-paper/60 group-focus-visible:text-paper/60 md:col-span-1 md:block md:pl-3">
                 {pad(i + 1)}
               </span>
-              <span className="col-span-9 sm:col-span-10 md:col-span-5">
-                <span className="block text-xl font-semibold tracking-tight transition-[transform,color] duration-500 group-hover:translate-x-3 group-hover:text-paper md:text-3xl">
-                  {p.title}
+              <span className="col-span-9 md:col-span-9">
+                <span className="flex items-start justify-between gap-3">
+                  <span className="block text-xl font-semibold leading-tight tracking-tight transition-[transform,color] duration-500 group-hover:translate-x-3 group-hover:text-paper group-focus-visible:text-paper md:text-3xl">
+                    {p.title}
+                  </span>
+                  <span className="whitespace-nowrap pt-1 font-mono text-[11px] uppercase tracking-widest md:hidden">{p.year}</span>
                 </span>
-                <span className="mt-1 block font-mono text-[11px] uppercase tracking-widest text-mute md:hidden">
-                  {p.company || p.kind} · {p.year}
+                <span className="mt-2 block max-w-2xl text-sm leading-snug text-mute transition-[transform,color] duration-500 group-hover:translate-x-3 group-hover:text-paper/80 group-focus-visible:text-paper/80 md:text-base">
+                  {p.summary}
+                </span>
+                <span className="mt-2 block font-mono text-[11px] uppercase tracking-widest text-mute transition-[transform,color] duration-500 group-hover:translate-x-3 group-hover:text-paper/60 group-focus-visible:text-paper/60">
+                  {[p.company, p.kind].filter(Boolean).join(' · ')}
                 </span>
               </span>
-              <span className="hidden text-sm text-mute transition-colors group-hover:text-paper/70 md:col-span-3 md:block">{p.kind}</span>
-              <span className="hidden font-mono text-xs uppercase tracking-widest text-mute transition-colors group-hover:text-paper/70 md:col-span-2 md:block">
-                {p.company || '—'}
-              </span>
-              <span className="hidden pr-3 text-right font-mono text-xs uppercase tracking-widest transition-colors group-hover:text-paper md:col-span-1 md:block">
+              <span className="hidden whitespace-nowrap pt-2 pr-3 text-right font-mono text-xs uppercase tracking-widest transition-colors group-hover:text-paper group-focus-visible:text-paper md:col-span-2 md:block">
                 {p.year}
               </span>
             </button>
@@ -188,9 +191,11 @@ function Index({ items, onOpen }) {
 export default function Work() {
   const [active, setActive] = useState(null) // index of the open project
   const [origin, setOrigin] = useState(null) // slug of the block it opened from
+  const [byKeyboard, setByKeyboard] = useState(false) // keyboard opens get focus back on close
   const n = projects.length
 
-  const open = useCallback((i) => {
+  const open = useCallback((i, e) => {
+    setByKeyboard(e?.detail === 0)
     setOrigin(projects[i].slug)
     setActive(i)
   }, [])
@@ -234,6 +239,7 @@ export default function Work() {
             index={active}
             total={n}
             originSlug={origin}
+            restoreFocus={byKeyboard}
             prev={projects[(active - 1 + n) % n]}
             next={projects[(active + 1) % n]}
             onPrev={prev}

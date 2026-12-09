@@ -15,7 +15,7 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
 }
 
-export default function ProjectModal({ project, tone, index, total, originSlug, prev, next, onPrev, onNext, onClose }) {
+export default function ProjectModal({ project, tone, index, total, originSlug, restoreFocus, prev, next, onPrev, onNext, onClose }) {
   const sheet = useRef(null)
   const closeBtn = useRef(null)
   const scroller = useRef(null)
@@ -29,8 +29,12 @@ export default function ProjectModal({ project, tone, index, total, originSlug, 
     return () => {
       unlockScroll()
       document.documentElement.style.overflow = ''
-      opener?.focus?.()
+      // Keyboard users get focus back where they were; after a mouse click we drop
+      // focus instead, so the card is not left outlined or highlighted.
+      if (restoreFocus) opener?.focus?.({ preventScroll: true })
+      else opener?.blur?.()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Esc closes, arrows navigate, Tab stays inside the dialog.
@@ -97,23 +101,28 @@ export default function ProjectModal({ project, tone, index, total, originSlug, 
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55, ease }}
             style={{ borderRadius: 24 }}
-            className={`relative m-3 flex min-h-[38vh] flex-col justify-between overflow-hidden p-6 md:m-4 md:min-h-[44vh] md:p-10 ${tone}`}
+            className={`relative m-3 flex flex-col justify-start overflow-hidden p-6 md:m-4 md:min-h-[44vh] md:p-10 ${project.images?.length ? 'min-h-[38vh]' : 'min-h-[56vh]'} ${tone}`}
           >
             {!project.images?.length && (
               <ProjectArt
                 slug={project.slug}
-                className="pointer-events-none absolute inset-y-0 right-0 h-full w-full opacity-25 md:w-1/2 md:opacity-100"
+                className="pointer-events-none absolute bottom-0 right-0 h-[48%] w-full opacity-70 md:inset-y-0 md:h-full md:w-1/2 md:opacity-100"
               />
             )}
-            <div className="relative flex items-start gap-4 font-mono text-xs uppercase tracking-widest opacity-70">
-              <span>{project.year}</span>
+            <div className="relative flex items-start justify-between gap-4 pr-24 font-mono text-xs uppercase tracking-widest opacity-70 md:pr-28">
               <span>
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
+              <span>{project.year}</span>
             </div>
-            <h2 className={`relative max-w-4xl ${project.images?.length ? '' : 'md:max-w-[52%]'} text-[clamp(2.6rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-tighter`}>
+            <h2
+              className={`relative mt-6 max-w-4xl ${project.images?.length ? 'text-[clamp(2.6rem,8vw,6.5rem)]' : 'text-[clamp(2.4rem,6vw,5rem)] md:max-w-[48%]'} font-semibold leading-[0.95] tracking-tighter`}
+            >
               {project.title}
             </h2>
+            <p className="relative mt-4 font-mono text-xs uppercase tracking-widest opacity-70">
+              {[project.founder ? 'Founder' : project.company, project.kind].filter(Boolean).join(' · ')}
+            </p>
           </motion.div>
 
           <div className="px-5 pb-10 pt-8 md:px-12">
